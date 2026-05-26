@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> DevSphere PREMIUM</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+scroll-behavior:smooth;
+}
+
+:root{
+--primary:#00d9ff;
+--bg:#050816;
+--card:#0d1733;
+}
+
+/* ========================= */
+/* FONDO TECNOLOGICO */
+/* ========================= */
+
+body{
+background:
+radial-gradient(circle at top,#0b1635,#050816 60%);
+color:white;
+overflow-x:hidden;
+position:relative;
+}
+
+body::before{
+content:'';
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:
+
+linear-gradient(
+rgba(0,217,255,0.07) 1px,
+transparent 1px
+),
+
+linear-gradient(
+90deg,
+rgba(0,217,255,0.07) 1px,
+transparent 1px
+);
+
+background-size:40px 40px;
+
+animation:gridMove 10s linear infinite;
+
+z-index:-4;
+}
+
+body::after{
+content:'';
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:
+
+radial-gradient(
+circle at 20% 20%,
+rgba(0,217,255,0.15),
+transparent 30%
+),
+
+radial-gradient(
+circle at 80% 80%,
+rgba(0,217,255,0.10),
+transparent 30%
+),
+
+radial-gradient(
+circle at 50% 50%,
+rgba(0,217,255,0.07),
+transparent 40%
+);
+
+animation:glowMove 8s ease-in-out infinite alternate;
+
+z-index:-3;
+}
+
+/* ========================= */
+/* SCROLLBAR */
+/* ========================= */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-track{
+background:#050816;
+}
+
+::-webkit-scrollbar-thumb{
+background:var(--primary);
+border-radius:20px;
+}
+
+/* ========================= */
+/* LOADER */
+/* ========================= */
+
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#050816;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.loader-logo{
+font-size:4rem;
+color:var(--primary);
+text-shadow:0 0 20px var(--primary);
+animation:pulse 1s infinite alternate;
+}
+
+/* ========================= */
+/* PARTICULAS */
+/* ========================= */
+
+.particles{
+position:fixed;
+width:100%;
+height:100vh;
+overflow:hidden;
+z-index:-2;
+pointer-events:none;
+}
+
+.particles span{
+position:absolute;
+display:block;
+background:#00d9ff;
+border-radius:50%;
+
+box-shadow:
+0 0 10px #00d9ff,
+0 0 20px #00d9ff,
+0 0 40px #00d9ff;
+
+animation:
+particlesMove linear infinite,
+particlesGlow 3s ease-in-out infinite;
+}
+
+/* ========================= */
+/* LINEAS */
+/* ========================= */
+
+.tech-lines{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+pointer-events:none;
+}
+
+.tech-lines span{
+position:absolute;
+width:2px;
+background:linear-gradient(
+to bottom,
+transparent,
+#00d9ff,
+transparent
+);
+
+opacity:0.5;
+
+animation:lineMove linear infinite;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+header{
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+top:0;
+z-index:1000;
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+border-bottom:1px solid #00d9ff33;
+transition:0.4s;
+}
+
+.logo-container{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo-img{
+width:55px;
+height:55px;
+border-radius:50%;
+border:2px solid var(--primary);
+box-shadow:0 0 20px var(--primary);
+}
+
+.logo{
+font-size:2rem;
+font-weight:bold;
+color:var(--primary);
+text-shadow:0 0 15px var(--primary);
+}
+
+.logo span{
+color:white;
+}
+
+/* ========================= */
+/* NAV */
+/* ========================= */
+
+nav{
+display:flex;
+align-items:center;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+transition:0.3s;
+font-weight:bold;
+}
+
+nav a:hover{
+color:var(--primary);
+transform:scale(1.1);
+}
+
+/* ========================= */
+/* DROPDOWN */
+/* ========================= */
+
+.dropdown{
+position:relative;
+}
+
+.dropbtn{
+background:none;
+border:none;
+color:white;
+font-size:1rem;
+cursor:pointer;
+font-weight:bold;
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+top:30px;
+background:#081122;
+min-width:220px;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 0 20px #00d9ff55;
+}
+
+.dropdown-content a{
+display:block;
+padding:15px;
+}
+
+.dropdown:hover .dropdown-content{
+display:block;
+}
+
+/* ========================= */
+/* HAMBURGUESA */
+/* ========================= */
+
+.hamburger{
+display:none;
+flex-direction:column;
+cursor:pointer;
+}
+
+.hamburger span{
+width:25px;
+height:3px;
+background:white;
+margin:4px;
+}
+
+.mobile-menu{
+display:none;
+flex-direction:column;
+position:absolute;
+top:80px;
+left:0;
+width:100%;
+background:#081122;
+padding:20px;
+}
+
+.mobile-menu.active{
+display:flex;
+}
+
+.mobile-menu a{
+padding:15px;
+text-decoration:none;
+color:white;
+}
+
+.mobile-dropdown{
+display:flex;
+flex-direction:column;
+}
+
+.mobile-dropdown button{
+background:none;
+border:none;
+color:white;
+padding:15px;
+text-align:left;
+font-size:1rem;
+cursor:pointer;
+font-weight:bold;
+}
+
+.mobile-dropdown-content{
+display:none;
+flex-direction:column;
+padding-left:15px;
+}
+
+.mobile-dropdown-content.active{
+display:flex;
+}
+
+.mobile-dropdown-content a{
+padding:10px;
+color:var(--primary);
+}
+
+/* ========================= */
+/* HERO */
+/* ========================= */
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 20px;
+}
+
+.hero h1{
+font-size:clamp(2rem,8vw,5rem);
+margin-bottom:20px;
+}
+
+.hero h1 span{
+color:var(--primary);
+}
+
+.typing{
+color:var(--primary);
+font-size:1.5rem;
+margin-bottom:25px;
+}
+
+.hero p{
+max-width:700px;
+color:#ccc;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.btn{
+padding:15px 35px;
+border:none;
+border-radius:12px;
+background:var(--primary);
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:0.4s;
+}
+
+.btn:hover{
+transform:translateY(-5px) scale(1.05);
+box-shadow:0 0 30px var(--primary);
+}
+
+/* ========================= */
+/* SECCIONES */
+/* ========================= */
+
+.section{
+padding:80px 8%;
+}
+
+.title{
+text-align:center;
+color:var(--primary);
+margin-bottom:40px;
+font-size:2.5rem;
+}
+
+/* ========================= */
+/* CARDS */
+/* ========================= */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:25px;
+transition:0.5s;
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:translateY(-15px);
+box-shadow:0 0 35px var(--primary);
+}
+
+.card h3{
+color:var(--primary);
+margin-bottom:15px;
+}
+
+/* ========================= */
+/* CONTENIDO */
+/* ========================= */
+
+.dynamic-content{
+margin-top:40px;
+background:#0c132b;
+border-radius:20px;
+padding:40px;
+border:1px solid #00d9ff33;
+backdrop-filter:blur(10px);
+}
+
+.dynamic-image{
+width:100%;
+height:400px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 0 30px rgba(0,217,255,0.2);
+}
+
+/* ========================= */
+/* REGISTRO */
+/* ========================= */
+
+.register-container{
+max-width:700px;
+margin:auto;
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(0,217,255,0.15);
+}
+
+.input-group{
+margin-bottom:20px;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select{
+
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+background:#111d3d;
+color:white;
+font-size:1rem;
+outline:none;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.3s;
+
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus{
+
+border:1px solid #00d9ff;
+box-shadow:0 0 20px rgba(0,217,255,0.3);
+
+}
+
+/* ========================= */
+/* PANEL ADMIN */
+/* ========================= */
+
+.admin-panel{
+max-width:1000px;
+margin:auto;
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+overflow-x:auto;
+}
+
+.registro-card{
+background:#111d3d;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+border-left:4px solid #00d9ff;
+box-shadow:0 0 20px rgba(0,217,255,0.15);
+}
+
+.registro-card h3{
+color:#00d9ff;
+margin-bottom:10px;
+}
+
+.registro-card p{
+margin:8px 0;
+line-height:1.6;
+}
+
+/* ========================= */
+/* CHATBOT */
+/* ========================= */
+
+.chatbot{
+position:fixed;
+bottom:100px;
+right:20px;
+width:65px;
+height:65px;
+background:var(--primary);
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+color:black;
+font-size:1.7rem;
+cursor:pointer;
+z-index:9999;
+box-shadow:0 0 25px var(--primary);
+}
+
+.chat-container{
+position:fixed;
+bottom:90px;
+right:20px;
+width:350px;
+height:500px;
+background:#0d1733;
+border-radius:20px;
+overflow:hidden;
+display:none;
+flex-direction:column;
+box-shadow:0 0 25px var(--primary);
+z-index:9999;
+border:1px solid #00d9ff55;
+backdrop-filter:blur(15px);
+}
+
+.chat-header{
+background:var(--primary);
+color:black;
+padding:15px;
+font-weight:bold;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.chat-body{
+flex:1;
+padding:15px;
+overflow-y:auto;
+}
+
+.bot-message{
+background:#111d3d;
+padding:12px;
+border-radius:15px;
+margin-bottom:15px;
+line-height:1.5;
+}
+
+.user-message{
+background:var(--primary);
+color:black;
+padding:12px;
+border-radius:15px;
+margin-bottom:15px;
+text-align:right;
+}
+
+.chat-footer{
+display:flex;
+padding:10px;
+background:#081122;
+}
+
+.chat-footer input{
+flex:1;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#111d3d;
+color:white;
+}
+
+.chat-footer button{
+margin-left:10px;
+padding:12px 15px;
+border:none;
+border-radius:10px;
+background:var(--primary);
+font-weight:bold;
+cursor:pointer;
+}
+
+/* ========================= */
+/* WHATSAPP */
+/* ========================= */
+
+.whatsapp-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:65px;
+height:65px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:2rem;
+color:white;
+z-index:9999;
+text-decoration:none;
+box-shadow:0 0 25px #25D366;
+transition:0.4s;
+animation:whatsappPulse 2s infinite;
+}
+
+.whatsapp-btn:hover{
+transform:scale(1.1);
+}
+
+/* ========================= */
+/* ANIMACIONES */
+/* ========================= */
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+@keyframes whatsappPulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+@keyframes particlesMove{
+
+0%{
+transform:
+translateY(100vh)
+translateX(0)
+scale(0);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+50%{
+transform:
+translateY(50vh)
+translateX(40px)
+scale(1);
+}
+
+100%{
+transform:
+translateY(-10vh)
+translateX(-40px)
+scale(0);
+opacity:0;
+}
+
+}
+
+@keyframes particlesGlow{
+0%{filter:hue-rotate(0deg);}
+100%{filter:hue-rotate(70deg);}
+}
+
+@keyframes lineMove{
+
+0%{
+transform:
+translateY(100vh)
+translateX(0);
+opacity:0;
+}
+
+20%{
+opacity:0.7;
+}
+
+100%{
+transform:
+translateY(-150px)
+translateX(50px);
+opacity:0;
+}
+
+}
+
+@keyframes gridMove{
+0%{transform:translateY(0);}
+100%{transform:translateY(40px);}
+}
+
+@keyframes glowMove{
+0%{transform:scale(1) rotate(0deg);}
+100%{transform:scale(1.15) rotate(8deg);}
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+nav{
+display:none;
+}
+
+.hamburger{
+display:flex;
+}
+
+.chat-container{
+width:95%;
+right:2.5%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+
+<div id="loader">
+
+<div class="loader-logo">
+ DevSphere
+</div>
+
+</div>
+
+<!-- PARTICULAS -->
+
+<div class="particles" id="particles"></div>
+
+<!-- LINEAS -->
+
+<div class="tech-lines" id="techLines"></div>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo-container">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png"
+class="logo-img">
+
+<div class="logo">
+<span> DevSphere</span>
+</div>
+
+</div>
+
+<nav>
+
+<a href="#" onclick="irInicio()">
+🏠 Inicio
+</a>
+
+<div class="dropdown">
+
+<button class="dropbtn">
+⚡ Servicios ▼
+</button>
+
+<div class="dropdown-content">
+
+<a href="#" onclick="mostrarContenido('web')">
+🌐 Diseño Web
+</a>
+
+<a href="#" onclick="mostrarContenido('seo')">
+📈 SEO
+</a>
+
+<a href="#" onclick="mostrarContenido('automatizacion')">
+⚙ Automatización
+</a>
+
+<a href="#" onclick="mostrarContenido('proyectos')">
+🚀 Proyectos
+</a>
+
+</div>
+
+</div>
+
+<a href="#" onclick="abrirContacto()">
+📞 Contacto
+</a>
+
+</nav>
+
+<div class="hamburger" id="hamburger">
+
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+</header>
+
+<!-- MENU MOBILE -->
+
+<div class="mobile-menu" id="mobileMenu">
+
+<a href="#" onclick="irInicio()">
+🏠 Inicio
+</a>
+
+<div class="mobile-dropdown">
+
+<button onclick="toggleMobileDropdown()">
+⚡ Servicios ▼
+</button>
+
+<div class="mobile-dropdown-content"
+id="mobileDropdownContent">
+
+<a href="#" onclick="mostrarContenido('web')">
+🌐 Diseño Web
+</a>
+
+<a href="#" onclick="mostrarContenido('seo')">
+📈 SEO
+</a>
+
+<a href="#" onclick="mostrarContenido('automatizacion')">
+⚙ Automatización
+</a>
+
+<a href="#" onclick="mostrarContenido('proyectos')">
+🚀 Proyectos
+</a>
+
+</div>
+
+</div>
+
+<a href="#" onclick="abrirContacto()">
+📞 Contacto
+</a>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>
+
+SI ES WEB,<br>
+LO HACEMOS <span>REALIDAD</span>
+
+</h1>
+
+<div class="typing" id="typing"></div>
+
+<p>
+
+Creamos experiencias digitales futuristas,
+automatización inteligente y páginas premium.
+
+</p>
+
+<button class="btn"
+onclick="mostrarContenido('web')">
+
+COMENZAR
+
+</button>
+
+</section>
+
+<!-- REGISTRO -->
+
+<section class="section">
+
+<h2 class="title">
+📋 PANEL DE REGISTRO
+</h2>
+
+<div class="register-container">
+
+<form id="registroForm">
+
+<div class="input-group">
+
+<input
+type="text"
+id="nombre"
+placeholder="Nombre completo"
+required>
+
+</div>
+
+<div class="input-group">
+
+<input
+type="email"
+id="correo"
+placeholder="Correo electrónico"
+required>
+
+</div>
+
+<div class="input-group">
+
+<input
+type="tel"
+id="telefono"
+placeholder="WhatsApp / Teléfono"
+required>
+
+</div>
+
+<div class="input-group">
+
+<select id="servicio">
+
+<option value="">
+Selecciona un servicio
+</option>
+
+<option>
+🌐 Diseño Web
+</option>
+
+<option>
+📈 SEO
+</option>
+
+<option>
+⚙ Automatización
+</option>
+
+<option>
+🤖 IA
+</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<textarea
+id="mensajeRegistro"
+placeholder="Describe tu proyecto..."
+rows="5"></textarea>
+
+</div>
+
+<button
+type="submit"
+class="btn">
+
+ENVIAR REGISTRO
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- ADMIN -->
+
+<section class="section">
+
+<h2 class="title">
+🛡 PANEL ADMINISTRADOR
+</h2>
+
+<div class="admin-panel">
+
+<div id="listaRegistros">
+
+<p>
+No hay registros aún.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICIOS -->
+
+<section class="section">
+
+<h2 class="title">
+SERVICIOS PREMIUM
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌐 Diseño Web</h3>
+<p>Sitios modernos y profesionales.</p>
+</div>
+
+<div class="card">
+<h3>📈 SEO</h3>
+<p>Posicionamiento avanzado.</p>
+</div>
+
+<div class="card">
+<h3>⚙ Automatización</h3>
+<p>Bots y sistemas inteligentes.</p>
+</div>
+
+<div class="card">
+<h3>🤖 IA</h3>
+<p>Inteligencia artificial moderna.</p>
+</div>
+
+</div>
+
+<div class="dynamic-content"
+id="dynamicContent">
+
+<img
+src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop"
+class="dynamic-image">
+
+<h2>
+Bienvenido a  DevSphere
+</h2>
+
+<br>
+
+<p>
+
+Presiona un botón del menú para mostrar
+información interactiva.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- CHATBOT -->
+
+<div class="chatbot"
+onclick="abrirChat()">
+
+<i class="fas fa-robot"></i>
+
+</div>
+
+<!-- WHATSAPP -->
+
+<a
+href="https://wa.me/573045447929?text=Hola%20quiero%20información"
+class="whatsapp-btn"
+target="_blank">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<!-- CHAT -->
+
+<div class="chat-container"
+id="chatContainer">
+
+<div class="chat-header">
+
+🤖  DevSphere
+
+<span onclick="cerrarChat()">
+✖
+</span>
+
+</div>
+
+<div class="chat-body"
+id="chatBody">
+
+<div class="bot-message">
+
+Hola 👋<br><br>
+
+Soy el asistente IA de DevSphere
+
+</div>
+
+</div>
+
+<div class="chat-footer">
+
+<input
+type="text"
+id="userInput"
+placeholder="Escribe aquí...">
+
+<button onclick="enviarMensaje()">
+Enviar
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ========================= */
+/* LOADER */
+/* ========================= */
+
+window.addEventListener('load',()=>{
+
+setTimeout(()=>{
+
+document.getElementById('loader')
+.style.display='none';
+
+},1500)
+
+})
+
+/* ========================= */
+/* PARTICULAS */
+/* ========================= */
+
+const particles =
+document.getElementById('particles');
+
+const totalParticles =
+window.innerWidth < 768 ? 50 : 130;
+
+for(let i=0;i<totalParticles;i++){
+
+const span =
+document.createElement('span');
+
+span.style.left =
+Math.random()*100+'%';
+
+span.style.animationDuration =
+(Math.random()*10+5)+'s';
+
+span.style.animationDelay =
+Math.random()*5+'s';
+
+span.style.width =
+(Math.random()*5+2)+'px';
+
+span.style.height =
+span.style.width;
+
+particles.appendChild(span);
+
+}
+
+/* ========================= */
+/* LINEAS */
+/* ========================= */
+
+const techLines =
+document.getElementById('techLines');
+
+for(let i=0;i<45;i++){
+
+const line =
+document.createElement('span');
+
+line.style.left =
+Math.random()*100+'%';
+
+line.style.animationDuration =
+(Math.random()*6+4)+'s';
+
+line.style.animationDelay =
+Math.random()*5+'s';
+
+line.style.height =
+(Math.random()*220+100)+'px';
+
+techLines.appendChild(line);
+
+}
+
+/* ========================= */
+/* TEXTO */
+/* ========================= */
+
+const text =
+"Tecnología • IA • Automatización • Diseño Premium";
+
+let index=0;
+
+function escribir(){
+
+if(index < text.length){
+
+document.getElementById('typing')
+.innerHTML += text.charAt(index);
+
+index++;
+
+setTimeout(escribir,70);
+
+}
+
+}
+
+escribir();
+
+/* ========================= */
+/* MENU MOBILE */
+/* ========================= */
+
+const hamburger =
+document.getElementById('hamburger');
+
+const mobileMenu =
+document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click',()=>{
+
+mobileMenu.classList.toggle('active');
+
+})
+
+function toggleMobileDropdown(){
+
+const dropdown =
+document.getElementById(
+'mobileDropdownContent'
+);
+
+dropdown.classList.toggle('active');
+
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+window.addEventListener('scroll',()=>{
+
+const header =
+document.querySelector('header');
+
+if(window.scrollY > 50){
+
+header.style.background =
+'#050816f2';
+
+header.style.boxShadow =
+'0 0 20px #00d9ff55';
+
+}else{
+
+header.style.background =
+'rgba(0,0,0,0.3)';
+
+header.style.boxShadow =
+'none';
+
+}
+
+});
+
+/* ========================= */
+/* FUNCIONES */
+/* ========================= */
+
+function irInicio(){
+
+window.scrollTo({
+
+top:0,
+behavior:'smooth'
+
+});
+
+}
+
+function abrirContacto(){
+
+alert('📞 WhatsApp: +57 3045447929');
+
+}
+
+/* ========================= */
+/* CONTENIDO */
+/* ========================= */
+
+function mostrarContenido(tipo){
+
+const contenedor =
+document.getElementById(
+'dynamicContent'
+);
+
+if(tipo === 'web'){
+
+contenedor.innerHTML = `
+
+<img
+src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
+class="dynamic-image">
+
+<h2>🌐 Diseño Web Premium</h2>
+
+<br>
+
+<p>
+Creamos páginas modernas,
+rápidas y responsive.
+</p>
+
+`;
+
+}
+
+if(tipo === 'seo'){
+
+contenedor.innerHTML = `
+
+<img
+src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop"
+class="dynamic-image">
+
+<h2>📈 SEO Profesional</h2>
+
+<br>
+
+<p>
+Posicionamos tu negocio
+en Google.
+</p>
+
+`;
+
+}
+
+if(tipo === 'automatizacion'){
+
+contenedor.innerHTML = `
+
+<img
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+class="dynamic-image">
+
+<h2>⚙ Automatización Inteligente</h2>
+
+<br>
+
+<p>
+Automatizamos procesos y bots IA.
+</p>
+
+`;
+
+}
+
+if(tipo === 'proyectos'){
+
+contenedor.innerHTML = `
+
+<img
+src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
+class="dynamic-image">
+
+<h2>🚀 Proyectos Tecnológicos</h2>
+
+<br>
+
+<p>
+Creamos soluciones digitales modernas.
+</p>
+
+`;
+
+}
+
+mobileMenu.classList.remove('active');
+
+}
+
+/* ========================= */
+/* CHAT */
+/* ========================= */
+
+function abrirChat(){
+
+document.getElementById(
+'chatContainer'
+).style.display='flex';
+
+}
+
+function cerrarChat(){
+
+document.getElementById(
+'chatContainer'
+).style.display='none';
+
+}
+
+function enviarMensaje(){
+
+const input =
+document.getElementById(
+'userInput'
+);
+
+const mensaje =
+input.value.toLowerCase();
+
+const chatBody =
+document.getElementById(
+'chatBody'
+);
+
+if(input.value.trim()===''){
+return;
+}
+
+const userDiv =
+document.createElement('div');
+
+userDiv.className =
+'user-message';
+
+userDiv.textContent =
+input.value;
+
+chatBody.appendChild(userDiv);
+
+let respuesta='';
+
+if(
+mensaje.includes('hola') ||
+mensaje.includes('buenas')
+){
+
+respuesta =
+'👋 Hola, bienvenido a  DevSphere.';
+
+}
+
+else if(
+mensaje.includes('web') ||
+mensaje.includes('diseño')
+){
+
+respuesta =
+'🌐 Creamos páginas modernas y responsive.';
+
+}
+
+else if(
+mensaje.includes('seo')
+){
+
+respuesta =
+'📈 Mejoramos tu posicionamiento en Google.';
+
+}
+
+else if(
+mensaje.includes('automatizacion')
+){
+
+respuesta =
+'⚙ Automatizamos procesos y bots IA.';
+
+}
+
+else if(
+mensaje.includes('ia')
+){
+
+respuesta =
+'🤖 Integramos inteligencia artificial moderna.';
+
+}
+
+else if(
+mensaje.includes('precio')
+){
+
+respuesta =
+'💲 Los precios dependen del proyecto solicitado.';
+
+}
+
+else if(
+mensaje.includes('contacto')
+){
+
+respuesta =
+'📞 WhatsApp: +57 3045447929';
+
+}
+
+else{
+
+respuesta =
+'🤖 No entendí tu mensaje.';
+
+}
+
+setTimeout(()=>{
+
+const botDiv =
+document.createElement('div');
+
+botDiv.className =
+'bot-message';
+
+botDiv.textContent =
+respuesta;
+
+chatBody.appendChild(botDiv);
+
+chatBody.scrollTop =
+chatBody.scrollHeight;
+
+},500);
+
+input.value='';
+
+}
+
+/* ========================= */
+/* REGISTRO */
+/* ========================= */
+
+const registroForm =
+document.getElementById(
+'registroForm'
+);
+
+const listaRegistros =
+document.getElementById(
+'listaRegistros'
+);
+
+let registros =
+JSON.parse(
+localStorage.getItem('zyntraRegistros')
+) || [];
+
+mostrarRegistros();
+
+registroForm.addEventListener(
+'submit',
+function(e){
+
+e.preventDefault();
+
+const nuevoRegistro = {
+
+nombre:
+document.getElementById(
+'nombre'
+).value,
+
+correo:
+document.getElementById(
+'correo'
+).value,
+
+telefono:
+document.getElementById(
+'telefono'
+).value,
+
+servicio:
+document.getElementById(
+'servicio'
+).value,
+
+mensaje:
+document.getElementById(
+'mensajeRegistro'
+).value,
+
+fecha:
+new Date().toLocaleString()
+
+};
+
+registros.push(nuevoRegistro);
+
+localStorage.setItem(
+'zyntraRegistros',
+JSON.stringify(registros)
+);
+
+mostrarRegistros();
+
+registroForm.reset();
+
+alert(
+'✅ Registro enviado correctamente'
+);
+
+});
+
+function mostrarRegistros(){
+
+if(registros.length === 0){
+
+listaRegistros.innerHTML = `
+<p>No hay registros aún.</p>
+`;
+
+return;
+
+}
+
+listaRegistros.innerHTML = '';
+
+[...registros].reverse().forEach(registro=>{
+
+listaRegistros.innerHTML += `
+
+<div class="registro-card">
+
+<h3>
+👤 ${registro.nombre}
+</h3>
+
+<p>
+📧 ${registro.correo}
+</p>
+
+<p>
+📱 ${registro.telefono}
+</p>
+
+<p>
+🛠 ${registro.servicio}
+</p>
+
+<p>
+💬 ${registro.mensaje}
+</p>
+
+<p>
+🕒 ${registro.fecha}
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* ========================= */
+/* ENTER */
+/* ========================= */
+
+document.addEventListener(
+'keypress',
+function(e){
+
+if(e.key==='Enter'){
+
+const chat =
+document.getElementById(
+'chatContainer'
+);
+
+if(
+chat &&
+chat.style.display==='flex'
+){
+
+enviarMensaje();
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
